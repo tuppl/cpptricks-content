@@ -2,6 +2,7 @@
 title: Character Input
 description: Read from standard input using I/O streams.
 language: cpp
+versions: [C++98]
 difficulty: beginner
 tags: [stream, io]
 example: |
