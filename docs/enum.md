@@ -74,7 +74,7 @@ Implicit conversions from scoped enum values to integral types are not allowed:
 // int s = status;                 // error
 int s = static_cast<int>(status);  // ok
 ```
-
+:::
 :::version{std="C++20"}
 `using enum` statements allow scoped enums to be used without typing its full scope.
 ```cpp
@@ -85,7 +85,6 @@ switch (status) {
   case Paused: break;
 }
 ```
-:::
 :::
 
 ## References
