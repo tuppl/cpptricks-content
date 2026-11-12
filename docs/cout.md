@@ -2,7 +2,6 @@
 title: Character Output
 description: Write to standard output using I/O streams.
 language: cpp
-versions: [C++98]
 difficulty: beginner
 tags: [stream, io]
 example: |
