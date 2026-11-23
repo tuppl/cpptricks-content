@@ -42,7 +42,7 @@ try {
 ```
 
 > [!NOTE]
-> Catch exceptions by `const` reference. Catching by value copies the exception, and slices derived exceptions caught as their base type.
+> Catch exceptions by `const&`. Catching by value copies the exception, and slices derived exceptions caught as their base type.
 
 When an exception is thrown, the call stack is unwound:
 ```cpp

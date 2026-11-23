@@ -41,7 +41,7 @@ int b = 2;
 ref = b;  // a is now 2, ref still refers to a.
 ```
 
-A `const` reference can read but not modify the variable it refers to:
+A `const&` can read but not modify the variable it refers to:
 ```cpp
 int var = 1;
 const int& ref = var;

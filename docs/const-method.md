@@ -47,7 +47,7 @@ c.get();        // OK.
 c.increment();  // ERROR.
 ```
 
-This also applies when an object is passed by `const` reference:
+This also applies when an object is passed by `const&`:
 ```cpp
 void print(const Counter& c) {
   std::cout << c.get() << "\n";  // OK.
