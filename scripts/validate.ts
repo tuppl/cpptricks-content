@@ -81,7 +81,7 @@ function validateFrontmatter(file: string, data: Record<string, unknown>, fieldL
 
 function validateBody(file: string, text: string, bodyStart: number, slugs: Set<string>) {
     const body = text.slice(bodyStart);
-    const directives = [...body.matchAll(/^:{3,}version(\{[^}\n]*\})?/gm)];
+    const directives = [...body.matchAll(/^:{3,}version(?![a-z])(\{[^}\n]*\})?/gm)];
 
     if (directives.length === 0) {
         report(file, lineOf(text, bodyStart), `no :::version block, so the post has no versions`);
@@ -94,6 +94,12 @@ function validateBody(file: string, text: string, bodyStart: number, slugs: Set<
             report(file, line, `version block is missing std="..."`);
         } else if (!STANDARDS.includes(std)) {
             report(file, line, `unknown standard "${std}", expected one of: ${STANDARDS.join(", ")}`);
+        }
+    }
+
+    for (const fence of body.matchAll(/^```\w*[^\n]*\bstd="([^"]*)"/gm)) {
+        if (!STANDARDS.includes(fence[1])) {
+            report(file, lineOf(text, bodyStart + fence.index), `unknown standard "${fence[1]}" on code block, expected one of: ${STANDARDS.join(", ")}`);
         }
     }
 
