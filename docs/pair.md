@@ -51,7 +51,7 @@ std::pair<std::string, int> p = std::make_pair("age", 30);
 ```
 
 Pairs are often used to return two values from a function:
-```cpp
+```cpp std="C++98"
 std::pair<int, int> divide(int a, int b) {
   return std::make_pair(a / b, a % b);
 }
@@ -60,13 +60,32 @@ std::pair<int, int> result = divide(7, 2);
 result.first;   // 3
 result.second;  // 1
 ```
+```cpp std="C++11"
+std::pair<int, int> divide(int a, int b) {
+  return {a / b, a % b};
+}
+
+std::pair<int, int> result = divide(7, 2);
+result.first;   // 3
+result.second;  // 1
+```
+```cpp std="C++17"
+std::pair<int, int> divide(int a, int b) {
+  return {a / b, a % b};
+}
+
+auto [quotient, remainder] = divide(7, 2);  // 3, 1
+```
 
 :::
 :::version{std="C++11"}
 
 A pair can be list-initialised:
-```cpp
+```cpp std="C++11"
 std::pair<std::string, int> p = {"age", 30};
+```
+```cpp std="C++17"
+std::pair p = {"age", 30};  // std::pair<const char*, int>
 ```
 
 :::

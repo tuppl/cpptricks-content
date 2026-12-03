@@ -16,9 +16,16 @@ authors:
 :::version{std="C++98"}
 
 `std::remove()` does not delete elements from a container but shifts the kept elements forward and leaves the rest with unspecified values (`?`). It returns an iterator to the new logical end:
-```cpp
+```cpp std="C++98"
 std::vector<int> v;  // [1, 2, 1, 3]
 std::vector<int>::iterator end = std::remove(v.begin(), v.end(), 1);
+v;         // [2, 3, ?, ?]
+v.size();  // 4
+end;       // Points to the element after 3.
+```
+```cpp std="C++11"
+std::vector<int> v = {1, 2, 1, 3};
+auto end = std::remove(v.begin(), v.end(), 1);
 v;         // [2, 3, ?, ?]
 v.size();  // 4
 end;       // Points to the element after 3.

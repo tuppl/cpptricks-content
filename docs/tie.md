@@ -43,7 +43,7 @@ std::tie(sum, diff, prod) = stats(5, 3);  // 8, 2, 15
 A `std::pair` can be unpacked the same way:
 ```cpp
 std::pair<int, int> divide(int a, int b) {
-  return std::make_pair(a / b, a % b);
+  return {a / b, a % b};
 }
 
 int quotient;

@@ -32,8 +32,15 @@ ages.size();    // 3
 ```
 
 `find()` returns an iterator to a pair of key and value, or `end()` if the key doesn't exist:
-```cpp
+```cpp std="C++98"
 std::map<std::string, int>::iterator it = ages.find("Alice");
+if (it != ages.end()) {
+  it->first;   // "Alice"
+  it->second;  // 30
+}
+```
+```cpp std="C++11"
+auto it = ages.find("Alice");
 if (it != ages.end()) {
   it->first;   // "Alice"
   it->second;  // 30
@@ -65,10 +72,15 @@ ages.contains("Dave");   // false
 :::version{std="C++98"}
 
 `insert()` adds a pair but does not overwrite an existing key:
-```cpp
+```cpp std="C++98"
 ages.insert(std::make_pair("Dave", 40));
 ages.insert(std::make_pair("Alice", 99));  // Ignored.
 ages["Alice"];                             // 30
+```
+```cpp std="C++11"
+ages.insert({"Dave", 40});
+ages.insert({"Alice", 99});  // Ignored.
+ages["Alice"];               // 30
 ```
 
 Keys are removed with `erase()`:
@@ -92,17 +104,12 @@ ages.at("Dave");   // Throws std::out_of_range.
 ```
 
 Maps work with range-based for loops and are always iterated in key order:
-```cpp
+```cpp std="C++11"
 for (const auto& p : ages) {
   std::cout << p.first << ": " << p.second << "\n";
 }
 ```
-
-:::
-:::version{std="C++17"}
-
-Structured bindings unpack each pair into named variables:
-```cpp
+```cpp std="C++17"
 for (const auto& [name, age] : ages) {
   std::cout << name << ": " << age << "\n";
 }
@@ -114,11 +121,19 @@ for (const auto& [name, age] : ages) {
 ### Multimap
 
 `std::multimap` is a sorted map that allows duplicate keys. It is also available from the `map` header. It has no `[]`, since a key can have several values, so key-value pairs are added with `insert()`:
-```cpp
+```cpp std="C++98"
 std::multimap<std::string, int> scores;
 scores.insert(std::make_pair("Alice", 90));
 scores.insert(std::make_pair("Alice", 85));
 scores.insert(std::make_pair("Bob", 70));
+scores.count("Alice");  // 2
+```
+```cpp std="C++11"
+std::multimap<std::string, int> scores = {
+  {"Alice", 90},
+  {"Alice", 85},
+  {"Bob", 70}
+};
 scores.count("Alice");  // 2
 ```
 
