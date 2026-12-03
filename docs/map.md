@@ -109,13 +109,108 @@ for (const auto& [name, age] : ages) {
 ```
 
 :::
+:::version{std="C++98"}
+
+### Multimap
+
+`std::multimap` is a sorted map that allows duplicate keys. It is also available from the `map` header. It has no `[]`, since a key can have several values, so key-value pairs are added with `insert()`:
+```cpp
+std::multimap<std::string, int> scores;
+scores.insert(std::make_pair("Alice", 90));
+scores.insert(std::make_pair("Alice", 85));
+scores.insert(std::make_pair("Bob", 70));
+scores.count("Alice");  // 2
+```
+
+`equal_range()` returns a pair of iterators covering every value for a key:
+```cpp std="C++98"
+typedef std::multimap<std::string, int>::iterator Iter;
+std::pair<Iter, Iter> range = scores.equal_range("Alice");
+for (Iter it = range.first; it != range.second; ++it) {
+  std::cout << it->second << "\n";  // 90, then 85
+}
+```
+```cpp std="C++17"
+auto [first, last] = scores.equal_range("Alice");
+for (auto it = first; it != last; ++it) {
+  std::cout << it->second << "\n";  // 90, then 85
+}
+```
+```cpp std="C++20"
+auto [first, last] = scores.equal_range("Alice");
+for (const auto& [name, score] : std::ranges::subrange(first, last)) {
+  std::cout << score << "\n";  // 90, then 85
+}
+```
+
+:::
+:::version{std="C++11"}
+
+### Unordered Map
+
+`std::unordered_map` stores key-value pairs with unique keys in a hash table. Finding, inserting and removing take O(1) time on average, but the key-value pairs are in no particular order. It is available from the `unordered_map` header:
+```cpp
+#include <unordered_map>
+
+std::unordered_map<std::string, int> ages = {{"Alice", 30}, {"Bob", 25}};
+ages["Carol"] = 35;
+ages.count("Alice");  // 1
+```
+
+It has the same `[]`, `at()`, `insert()`, `find()`, `count()` and `erase()` methods as `std::map`.
+
+> [!NOTE]
+> Use an unordered map when lookups need to be fast and order does not matter. The key type needs a hash function, which built-in types and `std::string` already have through `std::hash`.
+
+### Unordered Multimap
+
+`std::unordered_multimap` is an unordered map that allows duplicate keys. It is also available from the `unordered_map` header:
+```cpp
+std::unordered_multimap<std::string, int> scores = {{"Alice", 90}, {"Alice", 85}};
+scores.count("Alice");  // 2
+```
+
+:::
+:::version{std="C++23"}
+
+### Flat Map
+
+`std::flat_map` stores key-value pairs with unique keys in two sorted sequence containers (`std::vector` by default), one for keys and one for values. It is available from the `flat_map` header:
+```cpp
+#include <flat_map>
+
+std::flat_map<std::string, int> ages = {{"Bob", 25}, {"Alice", 30}};
+ages["Carol"] = 35;
+ages.contains("Alice");  // true
+```
+
+Finding a key uses binary search, which takes O(log n) time. Iterating is faster than `std::map` because the keys and values are contiguous in memory, but inserting and erasing take O(n) time since later elements have to shift.
+
+> [!NOTE]
+> Use a flat map when keys are rarely inserted or erased but often looked up, when keys need to be sorted, or use less memory than `std::map`.
+
+### Flat Multimap
+
+`std::flat_multimap` is a flat map that allows duplicate keys. It is also available from the `flat_map` header:
+```cpp
+std::flat_multimap<std::string, int> scores = {{"Alice", 90}, {"Alice", 85}};
+scores.count("Alice");  // 2
+```
+
+:::
 
 ## References
 
 - [cppreference: std::map](https://en.cppreference.com/cpp/container/map)
+- [cppreference: std::multimap](https://en.cppreference.com/cpp/container/multimap)
+- [cppreference: std::unordered_map](https://en.cppreference.com/cpp/container/unordered_map)
+- [cppreference: std::unordered_multimap](https://en.cppreference.com/cpp/container/unordered_multimap)
+- [cppreference: std::flat_map](https://en.cppreference.com/cpp/container/flat_map)
+- [cppreference: std::flat_multimap](https://en.cppreference.com/cpp/container/flat_multimap)
 
 ## Related
 
+- [container](/collection/container)
 - [set](/collection/set)
 - [pair](/collection/pair)
 - [structured binding](/collection/structured-binding)
