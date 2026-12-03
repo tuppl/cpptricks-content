@@ -281,7 +281,7 @@ std::is_sorted_until(v.begin(), v.end());  // Points to v[1].
 
 :::
 
-### Binary search
+### Binary Search
 
 Let:
 ```cpp
@@ -306,7 +306,7 @@ std::equal_range(s.begin(), s.end(), 1);  // Pair of s[0] and s[2].
 
 :::
 
-### Merging and sets
+### Merging and Sets
 
 Let:
 ```cpp
@@ -387,7 +387,7 @@ std::is_heap_until(v.begin(), v.end());  // Points to v[2].
 
 :::
 
-### Minimum and maximum
+### Minimum and Maximum
 
 Let:
 ```cpp
