@@ -48,13 +48,13 @@ v.empty();     // true
 
 Internally, a vector tracks its size and capacity. The size is the number of elements in use and the capacity is how many elements fit before the array is full:
 ```cpp
-std::vector<int> v;
-v.push_back(1);
-v.size();      // 1
-v.capacity();  // At least 1.
+std::vector<int> w;
+w.push_back(1);
+w.size();      // 1
+w.capacity();  // At least 1.
 ```
 
-When the array is full, `push_back()` allocates a larger array, copies the elements across and freeing the old one. The capacity will grow by a factor of 1.5 or 2, depending on standard library implementation. Pointers and references to elements are invalidated when this happens:
+When the array is full, `push_back()` allocates a larger array, copies the elements across and frees the old one. The capacity usually grows by a factor of 1.5 or 2, depending on the standard library implementation. Pointers and references to elements are invalidated when this happens:
 ```cpp
 int* p = &v[0];
 v.push_back(2);  // May reallocate.
@@ -64,7 +64,7 @@ v.push_back(2);  // May reallocate.
 :::
 :::version{std="C++11"}
 
-When the array is full, `push_back()` will move the elements instead of copying if the element's move constructor is `noexcept`.
+When the array is full, `push_back()` will move the elements instead of copying them if the element's move constructor is `noexcept`.
 
 :::
 :::version{std="C++98"}
@@ -80,7 +80,7 @@ A vector can be created with a given size, and every element is value-initialise
 std::vector<int> zeros(5);  // {0, 0, 0, 0, 0}
 ```
 
-Prefer `std::vector` over a C-style array allocated with `new[]`. The vector frees its memory automatically and cannot be used with the wrong `delete`.
+Prefer `std::vector` over a C-style array allocated with `new[]`. The vector frees its memory automatically and avoids the pitfalls of manually managing memory.
 
 :::
 :::version{std="C++11"}
