@@ -190,7 +190,7 @@ scores.count("Alice");  // 2
 
 ### Flat Map
 
-`std::flat_map` stores key-value pairs with unique keys in two sorted sequence containers (`std::vector` by default), one for keys and one for values. It is available from the `flat_map` header:
+`std::flat_map` stores key-value pairs with unique keys in two sequence containers (`std::vector` by default), one for keys kept in sorted order and one for values. It is available from the `flat_map` header:
 ```cpp
 #include <flat_map>
 
