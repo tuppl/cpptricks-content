@@ -98,10 +98,35 @@ for (int x : v) {
 ```
 
 :::
+:::version{std="C++26"}
+
+### Inplace Vector
+
+`std::inplace_vector<T, N>` is a vector with a fixed capacity of `N` elements, stored inside the object itself instead of on the heap. It is available from the `inplace_vector` header:
+```cpp
+#include <inplace_vector>
+
+std::inplace_vector<int, 3> v = {1, 2};
+v.push_back(3);
+v.size();      // 3
+v.capacity();  // 3
+```
+
+Pushing an element into a full inplace vector does not reallocate it, but throws `std::bad_alloc`. `try_push_back` returns an empty `std::optional` instead:
+```cpp
+v.push_back(4);                  // Throws std::bad_alloc.
+v.try_push_back(4).has_value();  // false
+```
+
+> [!NOTE]
+> Use `std::inplace_vector` when the capacity is known and small.
+
+:::
 
 ## References
 
 - [cppreference: std::vector](https://en.cppreference.com/cpp/container/vector)
+- [cppreference: std::inplace_vector](https://en.cppreference.com/cpp/container/inplace_vector)
 
 ## Related
 
