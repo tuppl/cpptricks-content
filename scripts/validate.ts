@@ -80,7 +80,7 @@ function validateFrontmatter(file: string, data: Record<string, unknown>, fieldL
 }
 
 function validateBody(file: string, text: string, bodyStart: number, slugs: Set<string>) {
-    const body = text.slice(bodyStart);
+    const body = text.slice(bodyStart).replace(/<!--[\s\S]*?-->/g, (comment) => comment.replace(/[^\n]/g, " "));
     const directives = [...body.matchAll(/^:{3,}version(?![a-z])(\{[^}\n]*\})?/gm)];
 
     if (directives.length === 0) {
