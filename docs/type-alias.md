@@ -62,5 +62,5 @@ Point<double> p(1.23, 4.56);
 
 ## Related
 
-- [class template](/collection/template-class)
+<!-- - [class template](/collection/template-class) -->
 - [auto](/collection/auto)
