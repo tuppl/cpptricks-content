@@ -15,8 +15,7 @@ authors:
 
 :::version{std="C++98"}
 
-`std::boolalpha` is an I/O manipulator which prints boolean expressions as "true" and "false" strings instead of the usual 1/0.
-
+`std::boolalpha` is an I/O manipulator that prints boolean values as `true` and `false` strings instead of the usual `1` and `0`:
 ```cpp
 #include <iostream>
 
