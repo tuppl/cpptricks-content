@@ -112,3 +112,5 @@ struct Derived : Base<T> {
 - [template](/collection/template)
 - [function template](/collection/function-template)
 - [type alias](/collection/type-alias)
+- [dependent name](/collection/dependent-name)
+- [template specialisation](/collection/template-specialisation)

@@ -27,11 +27,6 @@ template <typename T>
 T larger(T a, T b) {
   return a > b ? a : b;
 }
-
-template <typename T>
-struct Box {
-  T value;
-};
 ```
 
 Compilation will fail if the type doesn't support the operations used in the template:
@@ -55,78 +50,13 @@ T larger(T a, T b);
 
 A template can have several type parameters:
 ```cpp
-template <typename K, typename V>
-void print(const K& key, const V& value) {
-  std::cout << key << ": " << value << "\n";
-}
-
 template <typename U, typename V>
 struct Pair {
   U x;
   V y;
 };
 
-print("age", 30);
 Pair<std::string, int> p = {"age", 30};
-```
-
-:::
-
-### Non-Type Parameters
-
-:::version{std="C++98"}
-
-A template can also take a value as a parameter, which must be known at compile time:
-```cpp
-template <int N>
-int multiply(int x) {
-  return x * N;
-}
-
-template <typename T, int N>
-class FixedArray {
-public:
-  int size() const { return N; }
-private:
-  T data[N];
-};
-
-multiply<3>(5);  // 15
-
-FixedArray<int, 3> arr;
-arr.size();  // 3
-```
-
-:::
-:::version{std="C++17"}
-
-`auto` lets a non-type parameter take a value of any type:
-```cpp
-template <auto N>
-struct Constant {
-  static constexpr auto value = N;
-};
-
-Constant<5>::value;    // int 5
-Constant<'a'>::value;  // char 'a'
-```
-
-:::
-:::version{std="C++20"}
-
-A non-type parameter can be a class type, as long as it is a simple struct with public members:
-```cpp
-struct Size {
-  int w;
-  int h;
-};
-
-template <Size S>
-struct Grid {
-  static constexpr int cells = S.w * S.h;
-};
-
-Grid<Size{2, 3}>::cells;  // 6
 ```
 
 :::
@@ -162,25 +92,6 @@ zero<double>();  // T is double, returns 0.0.
 
 :::
 
-### Dependent Names
-
-:::version{std="C++98"}
-
-Inside a template, a name that depends on a template parameter is assumed to be a value. `typename` marks it as a type, and `template` marks it as a template:
-```cpp
-template <typename C>
-typename C::value_type first(const C& c) {
-  return *c.begin();
-}
-
-template <typename T>
-int get_first(const T& t) {
-  return t.template get<0>();
-}
-```
-
-:::
-
 ### Template Template Parameters
 
 :::version{std="C++98"}
@@ -205,7 +116,6 @@ Stack<int, std::list> b;
 Explicit instantiation generates a template's code for given arguments in one source file. The definition can then live in that file instead of a header, as long as only those arguments are used:
 ```cpp
 template struct Box<int>;
-template int larger<int>(int, int);
 ```
 
 > [!NOTE]
@@ -221,21 +131,6 @@ extern template struct Box<int>;
 
 :::
 
-### Variable Templates
-
-:::version{std="C++14"}
-
-A variable template is a family of variables, one for each set of template arguments:
-```cpp
-template <typename T>
-constexpr T pi = T(3.14159265358979);
-
-pi<double>;  // 3.14159265358979
-pi<int>;     // 3
-```
-
-:::
-
 ## References
 
 - [cppreference: templates](https://en.cppreference.com/cpp/language/templates)
@@ -246,3 +141,7 @@ pi<int>;     // 3
 - [function template](/collection/function-template)
 - [class template](/collection/class-template)
 - [type alias](/collection/type-alias)
+- [non-type template parameter](/collection/non-type-template-parameter)
+- [dependent name](/collection/dependent-name)
+- [variable template](/collection/variable-template)
+- [template specialisation](/collection/template-specialisation)
