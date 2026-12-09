@@ -18,7 +18,7 @@ authors:
 
 :::version{std="C++11"}
 
-A variadic template takes zero or more template arguments by declaring a template parameter with a parameter pack (`...`):
+A variadic template takes zero or more template arguments by declaring a template parameter with a [parameter pack](/collection/parameter-pack) (`...`):
 ```cpp
 template <typename... Args>
 int count(Args... args) {
@@ -61,7 +61,7 @@ print(1, 2.5, "three");
 ```cpp std="C++17"
 template <typename... Args>
 void print(const Args&... args) {
-  ((std::cout << args << "\n"), ...);
+  ((std::cout << args << "\n"), ...);  // [Fold expression](/collection/fold-expression).
 }
 
 print(1, 2.5, "three");
@@ -106,6 +106,7 @@ Types<>::size;                   // 0
 ## Related
 
 - [template](/collection/template)
+- [parameter pack](/collection/parameter-pack)
 - [function template](/collection/function-template)
 - [class template](/collection/class-template)
 - [tuple](/collection/tuple)
