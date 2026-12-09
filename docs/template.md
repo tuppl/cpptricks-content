@@ -145,3 +145,4 @@ extern template struct Box<int>;
 - [dependent name](/collection/dependent-name)
 - [variable template](/collection/variable-template)
 - [template specialisation](/collection/template-specialisation)
+- [class template argument deduction](/collection/ctad)
