@@ -26,7 +26,7 @@ Initialisation gives a variable its initial value upon creation. There are sever
 | Zero initialisation | `static T x;` | Static and global variables are zeroed without needing an initialiser. |
 | Copy initialisation | `T x = value;` | Converts `value` to `T`. For classes, calls the matching constructor, except for `explicit` constructors. |
 | Direct initialisation | `T x(value);` | Converts `value` to `T`. For classes, calls the matching constructor, including `explicit` constructors. |
-| Aggregate initialisation | `T x = {a, b};` | Initialises the elements of an array or the members of a plain struct in order. |
+| [Aggregate initialisation](/collection/aggregate-class) | `T x = {a, b};` | Initialises the elements of an array or the members of a plain struct in order. |
 
 Writing empty parentheses to value-initialise an object declares a function instead of creating an object (this is the most vexing parse):
 ```cpp
@@ -102,3 +102,4 @@ std::vector<int> b{3, 1};  // {3, 1}
 - [converting constructor](/collection/converting-constructor)
 - [member initialiser list](/collection/member-initialiser-list)
 - [designated initialiser](/collection/designated-initialiser)
+- [aggregate class](/collection/aggregate-class)

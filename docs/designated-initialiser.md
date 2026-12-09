@@ -14,7 +14,7 @@ authors:
 
 :::version{std="C++20"}
 
-A designated initialiser sets the members of an aggregate by name instead of by position:
+A designated initialiser sets the members of an [aggregate](/collection/aggregate-class) by name instead of by position:
 ```cpp
 struct Point {
   int x;
@@ -87,3 +87,4 @@ int arr[3] = {[1] = 5};  // ERROR.
 ## Related
 
 - [initialisation](/collection/initialisation)
+- [aggregate class](/collection/aggregate-class)
