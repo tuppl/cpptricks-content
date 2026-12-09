@@ -6,10 +6,11 @@ difficulty: beginner
 tags: [class, constructor]
 example: |
   class Foo {
-    Foo(int x)
-      : Foo(x, 'y') {}
-    Foo(int x, char y)
-      : x(x), y(y) {}
+  public:
+    Foo(int x) : Foo(x, 'y') {}
+    Foo(int x, char y) : x(x), y(y) {}
+  private:
+    int x; char y;
   };
 authors:
   - name: Dan
@@ -18,17 +19,17 @@ authors:
 
 :::version{std="C++11"}
 
-A constructor can call another constructor in the initialiser list which heavily reduces writing boilerplate:
+A constructor can call another constructor in the initialiser list, which reduces code repetition:
 ```cpp
 class MyClass {
 public:
   // Target constructor.
   MyClass(int x, char y) : x(x), y(y) {}
 
-  // Delegating constructor to target constructor.
+  // Delegates to the target constructor.
   MyClass(int x) : MyClass(x, 'y') {}
 
-  // Delegating constructor to target constructor.
+  // Delegates to the target constructor.
   MyClass(char y) : MyClass(1, y) {}
 
 private:
@@ -37,9 +38,9 @@ private:
 };
 ```
 
-You cannot use constructor delegation together with member initialisation:
+Constructor delegation cannot be used together with member initialisation:
 ```cpp
-MyClass(int x) : MyClass(x), y('y') {}
+MyClass(int x) : MyClass(x, 'a'), y('y') {}  // ERROR.
 ```
 
 :::
@@ -47,3 +48,9 @@ MyClass(int x) : MyClass(x), y('y') {}
 ## References
 
 - [cppreference: delegating constructor](https://en.cppreference.com/cpp/language/constructor#Delegating_constructor)
+
+## Related
+
+- [constructor](/collection/constructor)
+- [member initialiser list](/collection/member-initialiser-list)
+- [default argument](/collection/default-argument)
