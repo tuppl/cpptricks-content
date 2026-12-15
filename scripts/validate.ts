@@ -6,12 +6,14 @@ const DOCS_DIR = join(import.meta.dir, "..", "docs");
 const LANGUAGES = ["cpp"];
 const DIFFICULTIES = ["beginner", "intermediate", "advanced"];
 const STANDARDS = ["C++98", "C++03", "C++11", "C++14", "C++17", "C++20", "C++23", "C++26"];
-const FIELDS = ["title", "description", "language", "difficulty", "tags", "example", "authors"];
-const REQUIRED = FIELDS.filter((field) => field !== "tags");
+const FIELDS = ["title", "description", "language", "difficulty", "tags", "requires", "example", "authors"];
+const OPTIONAL = ["tags", "requires"];
+const REQUIRED = FIELDS.filter((field) => !OPTIONAL.includes(field));
 
 type Problem = { file: string; line: number; message: string };
 
 const problems: Problem[] = [];
+const requirements = new Map<string, { slugs: string[]; line: number }>();
 
 function report(file: string, line: number, message: string) {
     problems.push({ file, line, message });
@@ -25,7 +27,7 @@ function isNonEmptyString(value: unknown): value is string {
     return typeof value === "string" && value.trim() !== "";
 }
 
-function validateFrontmatter(file: string, data: Record<string, unknown>, fieldLine: (key: string) => number) {
+function validateFrontmatter(file: string, data: Record<string, unknown>, fieldLine: (key: string) => number, slugs: Set<string>) {
     for (const key of Object.keys(data)) {
         if (!FIELDS.includes(key)) {
             report(file, fieldLine(key), `unknown field "${key}"`);
@@ -58,6 +60,27 @@ function validateFrontmatter(file: string, data: Record<string, unknown>, fieldL
             report(file, fieldLine("tags"), `"tags" must be a list of non-empty strings`);
         } else if (new Set(tags).size !== tags.length) {
             report(file, fieldLine("tags"), `"tags" contains duplicates`);
+        }
+    }
+
+    if ("requires" in data) {
+        const requires = data.requires;
+        const line = fieldLine("requires");
+        const slug = file.slice(0, -3);
+        if (!Array.isArray(requires) || !requires.every(isNonEmptyString)) {
+            report(file, line, `"requires" must be a list of post slugs`);
+        } else {
+            if (new Set(requires).size !== requires.length) {
+                report(file, line, `"requires" contains duplicates`);
+            }
+            for (const required of requires) {
+                if (required === slug) {
+                    report(file, line, `"requires" can't include the post itself`);
+                } else if (!slugs.has(required)) {
+                    report(file, line, `"requires" names "${required}", which doesn't exist`);
+                }
+            }
+            requirements.set(slug, { slugs: requires, line });
         }
     }
 
@@ -110,6 +133,28 @@ function validateBody(file: string, text: string, bodyStart: number, slugs: Set<
     }
 }
 
+function validateRequirementCycles() {
+    const state = new Map<string, "visiting" | "done">();
+
+    function visit(slug: string, path: string[]) {
+        if (state.get(slug) === "done") return;
+        if (state.get(slug) === "visiting") {
+            const cycle = [...path.slice(path.indexOf(slug)), slug];
+            report(`${slug}.md`, requirements.get(slug)!.line, `"requires" forms a cycle: ${cycle.join(" → ")}`);
+            return;
+        }
+        state.set(slug, "visiting");
+        for (const required of requirements.get(slug)?.slugs ?? []) {
+            visit(required, [...path, slug]);
+        }
+        state.set(slug, "done");
+    }
+
+    for (const slug of requirements.keys()) {
+        visit(slug, []);
+    }
+}
+
 function validateFile(file: string, slugs: Set<string>) {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*\.md$/.test(file)) {
         report(file, 1, `filename must be kebab-case, e.g. "move-constructor.md"`);
@@ -140,7 +185,7 @@ function validateFile(file: string, slugs: Set<string>) {
         return index === -1 ? 1 : lineOf(match[1], index) + 1;
     };
 
-    validateFrontmatter(file, data as Record<string, unknown>, fieldLine);
+    validateFrontmatter(file, data as Record<string, unknown>, fieldLine, slugs);
     validateBody(file, text, match[0].length, slugs);
 }
 
@@ -157,6 +202,7 @@ for (const entry of entries) {
 for (const file of files) {
     validateFile(file, slugs);
 }
+validateRequirementCycles();
 
 if (problems.length > 0) {
     problems.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
