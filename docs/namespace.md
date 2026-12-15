@@ -3,7 +3,7 @@ title: Namespace
 description: Groups identifiers to a named scope to prevent name collisions.
 language: cpp
 difficulty: beginner
-tags: []
+tags: [scope]
 example: |
   namespace GroupA { int var = 1; }
   GroupA::var;

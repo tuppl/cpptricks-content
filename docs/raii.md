@@ -3,7 +3,7 @@ title: Resource Acquisition Is Initialisation
 description: Scope-bound resource management.
 language: cpp
 difficulty: intermediate
-tags: [class, memory, idiom]
+tags: [class, memory, idiom, scope]
 requires: [destructor, new-delete]
 example: |
   void read() {

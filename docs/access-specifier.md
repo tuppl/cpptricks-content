@@ -3,7 +3,7 @@ title: Access Specifier
 description: Set class member accessibility.
 language: cpp
 difficulty: beginner
-tags: [class]
+tags: [class, scope]
 requires: [class]
 example: |
   class Example {

@@ -3,7 +3,7 @@ title: Enumeration
 description: User-defined data type to give integer constants meaningful names.
 language: cpp
 difficulty: beginner
-tags: [enum]
+tags: [enum, scope]
 example: |
   enum class Status {
     Stopped,

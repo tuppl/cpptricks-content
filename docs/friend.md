@@ -3,7 +3,7 @@ title: Friend
 description: Give a function or class access to private members.
 language: cpp
 difficulty: beginner
-tags: [class]
+tags: [class, scope]
 requires: [access-specifier]
 example: |
   class Account {

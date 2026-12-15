@@ -3,7 +3,7 @@ title: Static
 description: Bind variable lifetime to its translation unit.
 language: cpp
 difficulty: beginner
-tags: [class, function]
+tags: [class, function, scope]
 example: |
   int next_id() {
     static int id = 0;
