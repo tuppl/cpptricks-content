@@ -4,6 +4,7 @@ description: Loop over containers without writing indices or iterators.
 language: cpp
 difficulty: beginner
 tags: [syntactic sugar, loop]
+requires: [iterator-based-for-loop]
 example: |
   for (auto& element : container) {
     // Do something with element.

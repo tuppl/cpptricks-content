@@ -4,6 +4,7 @@ description: Constructor that creates an object by taking another object's resou
 language: cpp
 difficulty: beginner
 tags: [class, constructor]
+requires: [move-semantic, copy-constructor]
 example: |
   Buffer a(10);
   Buffer b = std::move(a);

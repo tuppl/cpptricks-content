@@ -4,6 +4,7 @@ description: Unpack pairs, tuples, and aggregates cleanly.
 language: cpp
 difficulty: beginner
 tags: [syntactic sugar]
+requires: [auto, pair]
 example: |
   auto [x, y] = std::pair{1, 2};
 authors:

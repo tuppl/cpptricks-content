@@ -4,6 +4,7 @@ description: Object that points to an element in a container.
 language: cpp
 difficulty: beginner
 tags: [stl, iterator]
+requires: [container]
 example: |
   std::vector<int> v = {1, 2, 3};
   auto it = v.begin();

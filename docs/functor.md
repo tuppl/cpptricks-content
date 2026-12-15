@@ -4,6 +4,7 @@ description: Objects that are callable like functions and with internal state.
 language: cpp
 difficulty: beginner
 tags: [class]
+requires: [operator-overload]
 example: |
   Doubler obj(1);
   obj();  // value = 2

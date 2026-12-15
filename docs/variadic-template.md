@@ -4,6 +4,7 @@ description: Template that takes any number of arguments.
 language: cpp
 difficulty: intermediate
 tags: [template]
+requires: [function-template]
 example: |
   template <typename... Args>
   int count(Args... args) {

@@ -4,6 +4,7 @@ description: Standard library functions that operate on containers.
 language: cpp
 difficulty: beginner
 tags: [stl]
+requires: [iterator]
 example: |
   #include <algorithm>
   std::vector<int> v = {3, 1, 2};

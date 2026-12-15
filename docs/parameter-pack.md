@@ -4,6 +4,7 @@ description: Template parameter holding any number of arguments.
 language: cpp
 difficulty: intermediate
 tags: [template]
+requires: [variadic-template]
 example: |
   template <typename... Args>
   void foo(Args... args) {

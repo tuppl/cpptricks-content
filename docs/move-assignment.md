@@ -4,6 +4,7 @@ description: Operator that moves another object's resources to an existing objec
 language: cpp
 difficulty: beginner
 tags: [class, operator]
+requires: [move-constructor, copy-assignment]
 example: |
   Buffer a(10);
   Buffer b(20);

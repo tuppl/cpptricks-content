@@ -4,6 +4,7 @@ description: Read from and write to strings with streams.
 language: cpp
 difficulty: beginner
 tags: [stream, io]
+requires: [stream, string]
 example: |
   #include <sstream>
   std::ostringstream ss;

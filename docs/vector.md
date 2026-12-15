@@ -4,6 +4,7 @@ description: Dynamic array of the same type.
 language: cpp
 difficulty: beginner
 tags: [stl, data structure]
+requires: [container]
 example: |
   #include <vector>
   std::vector<int> v;

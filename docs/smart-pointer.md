@@ -4,6 +4,7 @@ description: Pointer that manages its own memory allocation and freeing.
 language: cpp
 difficulty: beginner
 tags: [stl, memory]
+requires: [raii]
 example: |
   #include <memory>
   std::unique_ptr<int> u = std::make_unique<int>(5);

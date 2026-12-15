@@ -4,6 +4,7 @@ description: Constructor that can be called with no arguments.
 language: cpp
 difficulty: beginner
 tags: [class, constructor]
+requires: [constructor]
 example: |
   class Foo {
   public:

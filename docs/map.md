@@ -4,6 +4,7 @@ description: Sorted collection of key-value pairs with unique keys.
 language: cpp
 difficulty: beginner
 tags: [stl, data structure]
+requires: [container, pair]
 example: |
   #include <map>
   std::map<std::string, int> ages;

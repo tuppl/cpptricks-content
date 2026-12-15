@@ -4,6 +4,7 @@ description: Member function that runs when an object is destroyed.
 language: cpp
 difficulty: beginner
 tags: [class, memory]
+requires: [constructor]
 example: |
   class Buffer {
   public:

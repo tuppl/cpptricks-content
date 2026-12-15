@@ -4,6 +4,7 @@ description: Convert an object to a boolean.
 language: cpp
 difficulty: intermediate
 tags: [class, operator]
+requires: [conversion-operator]
 example: |
   MyClass obj;
   if (obj) {}

@@ -4,6 +4,7 @@ description: Operator that copies another object's resources to an existing obje
 language: cpp
 difficulty: beginner
 tags: [class, operator]
+requires: [copy-constructor, operator-overload]
 example: |
   Buffer a(10);
   Buffer b(20);

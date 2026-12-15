@@ -4,6 +4,7 @@ description: Member function that converts an object to another type.
 language: cpp
 difficulty: intermediate
 tags: [class, operator, type]
+requires: [operator-overload, implicit-type-conversion]
 example: |
   struct Number {
     double value;

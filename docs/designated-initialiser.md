@@ -4,6 +4,7 @@ description: Initialise an aggregate by naming its members.
 language: cpp
 difficulty: beginner
 tags: [type]
+requires: [aggregate-class]
 example: |
   struct Point { int x; int y; };
   Point p{.x = 1, .y = 2};

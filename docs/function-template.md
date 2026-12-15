@@ -4,6 +4,7 @@ description: Generic function that can work with many types.
 language: cpp
 difficulty: beginner
 tags: [template, function]
+requires: [template]
 example: |
   template <typename T>
   T larger(T a, T b) {

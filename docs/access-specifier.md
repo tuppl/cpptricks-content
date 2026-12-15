@@ -4,6 +4,7 @@ description: Set class member accessibility.
 language: cpp
 difficulty: beginner
 tags: [class]
+requires: [class]
 example: |
   class Example {
   public:

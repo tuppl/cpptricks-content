@@ -4,6 +4,7 @@ description: Generic class that can work with many types.
 language: cpp
 difficulty: beginner
 tags: [template, class]
+requires: [template, class]
 example: |
   template <typename T>
   struct Box { T value; };

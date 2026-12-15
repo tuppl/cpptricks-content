@@ -4,6 +4,7 @@ description: Write to standard output using I/O streams.
 language: cpp
 difficulty: beginner
 tags: [stream, io]
+requires: [stream]
 example: |
   #include <iostream>
   std::cout << var << "\n";

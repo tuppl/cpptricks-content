@@ -4,6 +4,7 @@ description: Give function compiler-generated default version.
 language: cpp
 difficulty: beginner
 tags: [class, function]
+requires: [default-constructor]
 example: |
   class Foo {
   public:

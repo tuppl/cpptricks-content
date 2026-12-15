@@ -4,6 +4,7 @@ description: Loop over containers with STL iterators.
 language: cpp
 difficulty: beginner
 tags: [iterator, loop]
+requires: [iterator]
 example: |
   for (auto it = c.begin(); it != c.end(); ++it) {
     *it;

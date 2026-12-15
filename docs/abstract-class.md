@@ -4,6 +4,7 @@ description: Class that cannot be instantiated but can be used as a base class f
 language: cpp
 difficulty: beginner
 tags: [class]
+requires: [virtual-function]
 example: |
   class Base {
     virtual void f() = 0;

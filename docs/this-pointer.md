@@ -4,6 +4,7 @@ description: Pointer to the current object.
 language: cpp
 difficulty: beginner
 tags: [class, memory]
+requires: [class, pointer]
 example: |
   class Circle {
   public:

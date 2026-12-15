@@ -4,6 +4,7 @@ description: Smart pointer that can share ownership of its managed resource.
 language: cpp
 difficulty: beginner
 tags: [stl, memory]
+requires: [smart-pointer]
 example: |
   #include <memory>
   std::shared_ptr<int> a = std::make_shared<int>(5);

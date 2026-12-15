@@ -4,6 +4,7 @@ description: Read from and write to files with streams.
 language: cpp
 difficulty: beginner
 tags: [stream, io]
+requires: [stream]
 example: |
   #include <fstream>
   std::ofstream out("out.txt");

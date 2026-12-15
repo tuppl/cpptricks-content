@@ -4,6 +4,7 @@ description: A template parameter that takes a value instead of a type.
 language: cpp
 difficulty: intermediate
 tags: [template]
+requires: [template]
 example: |
   template <typename T, int N>
   struct FixedArray { T data[N]; };

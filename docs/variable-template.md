@@ -4,6 +4,7 @@ description: A family of variables with different template arguments.
 language: cpp
 difficulty: intermediate
 tags: [template]
+requires: [template]
 example: |
   template <typename T>
   constexpr T pi = T(3.14159265358979);

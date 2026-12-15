@@ -4,6 +4,7 @@ description: Smart pointer that is the sole owner of its managed resource.
 language: cpp
 difficulty: beginner
 tags: [stl, memory]
+requires: [smart-pointer, move-semantic]
 example: |
   #include <memory>
   std::unique_ptr<int> p = std::make_unique<int>(5);

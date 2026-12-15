@@ -4,6 +4,7 @@ description: Explicitly convert a value to another type at compile time.
 language: cpp
 difficulty: beginner
 tags: [type]
+requires: [implicit-type-conversion]
 example: |
   double d = 3.99;
   int i = static_cast<int>(d);  // 3

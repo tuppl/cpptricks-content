@@ -4,6 +4,7 @@ description: Hold a value or an error.
 language: cpp
 difficulty: beginner
 tags: [stl, error]
+requires: [optional, exception]
 example: |
   #include <expected>
   std::expected<int, std::string> r = std::unexpected("Oops.");

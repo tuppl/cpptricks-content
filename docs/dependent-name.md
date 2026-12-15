@@ -4,6 +4,7 @@ description: Names inside a template whose meaning depends on a template paramet
 language: cpp
 difficulty: intermediate
 tags: [template]
+requires: [class-template]
 example: |
   template <typename T>
   void foo(T obj) {

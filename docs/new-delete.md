@@ -4,6 +4,7 @@ description: Allocate and free memory at runtime.
 language: cpp
 difficulty: beginner
 tags: [memory]
+requires: [pointer]
 example: |
   int* ptr = new int(1);
   delete ptr;

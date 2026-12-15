@@ -4,6 +4,7 @@ description: Member functions that can be overridden in derived classes.
 language: cpp
 difficulty: beginner
 tags: [class, polymorphism]
+requires: [inheritance]
 example: |
   class Base { virtual void f() {} }
   class Derived : Base

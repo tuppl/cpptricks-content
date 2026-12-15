@@ -4,6 +4,7 @@ description: Reduce constructor boilerplate by delegating to another constructor
 language: cpp
 difficulty: beginner
 tags: [class, constructor]
+requires: [member-initialiser-list]
 example: |
   class Foo {
   public:

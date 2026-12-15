@@ -4,6 +4,7 @@ description: Initialise class member variables before the constructor body runs.
 language: cpp
 difficulty: beginner
 tags: [class, constructor]
+requires: [constructor]
 example: |
   class Foo {
     Foo(int arg) : val(arg) {}

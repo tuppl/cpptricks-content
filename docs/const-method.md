@@ -4,6 +4,7 @@ description: Member function that cannot modify the object it is called on.
 language: cpp
 difficulty: beginner
 tags: [class]
+requires: [class, const-variable]
 example: |
   class Foo {
   public:

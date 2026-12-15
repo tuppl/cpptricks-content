@@ -4,6 +4,7 @@ description: Constructor that creates an object by copying another object's reso
 language: cpp
 difficulty: beginner
 tags: [class, constructor]
+requires: [constructor, reference]
 example: |
   Buffer a(10);
   Buffer b = a;

@@ -4,6 +4,7 @@ description: Convert a pointer to another pointer type.
 language: cpp
 difficulty: intermediate
 tags: [type, memory]
+requires: [static-cast, pointer]
 example: |
   int x = 1;
   unsigned char* bytes = reinterpret_cast<unsigned char*>(&x);

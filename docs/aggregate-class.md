@@ -4,6 +4,7 @@ description: A simple class whose members can be initialised directly with brace
 language: cpp
 difficulty: beginner
 tags: [class]
+requires: [class, initialisation]
 example: |
   struct Point {
     int x;

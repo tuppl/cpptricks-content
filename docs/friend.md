@@ -4,6 +4,7 @@ description: Give a function or class access to private members.
 language: cpp
 difficulty: beginner
 tags: [class]
+requires: [access-specifier]
 example: |
   class Account {
     double balance;

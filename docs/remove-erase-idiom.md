@@ -4,6 +4,7 @@ description: Remove elements from a container that match a value or condition.
 language: cpp
 difficulty: beginner
 tags: [stl, idiom]
+requires: [algorithm, vector]
 example: |
   std::vector<int> v = {1, 2, 1, 3};
   v.erase(std::remove(v.begin(), v.end(), 1), v.end());

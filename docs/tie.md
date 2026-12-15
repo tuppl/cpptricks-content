@@ -4,6 +4,7 @@ description: Unpack a tuple or pair into existing variables.
 language: cpp
 difficulty: beginner
 tags: [stl]
+requires: [tuple]
 example: |
   #include <tuple>
   int a;

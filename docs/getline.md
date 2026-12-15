@@ -4,6 +4,7 @@ description: Read a line of input into a string.
 language: cpp
 difficulty: beginner
 tags: [stream, io]
+requires: [cin, string]
 example: |
   std::string line;
   std::getline(std::cin, line);

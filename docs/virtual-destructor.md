@@ -4,6 +4,7 @@ description: Destroy a derived object correctly through a base class pointer.
 language: cpp
 difficulty: beginner
 tags: [class, polymorphism, memory]
+requires: [virtual-function, destructor]
 example: |
   class Shape {
   public:

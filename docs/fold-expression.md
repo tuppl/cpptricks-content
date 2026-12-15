@@ -4,6 +4,7 @@ description: Apply an operator to every element of a parameter pack.
 language: cpp
 difficulty: intermediate
 tags: [template]
+requires: [parameter-pack]
 example: |
   template <typename... Args>
   auto sum(Args... args) {

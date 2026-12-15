@@ -4,6 +4,7 @@ description: Subclass extending from multiple base classes.
 language: cpp
 difficulty: intermediate
 tags: [class]
+requires: [inheritance]
 example: |
   class Base1 {};
   class Base2 {};

@@ -4,6 +4,7 @@ description: Copying a derived object into a base object loses the derived part.
 language: cpp
 difficulty: intermediate
 tags: [class, polymorphism]
+requires: [inheritance, copy-constructor]
 example: |
   Derived d;
   Base b = d;   // Sliced.

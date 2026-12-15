@@ -4,6 +4,7 @@ description: Print booleans as "true"/"false" strings instead of the default 1/0
 language: cpp
 difficulty: beginner
 tags: [stream, io]
+requires: [iomanip]
 example: |
   std::cout << std::boolalpha
     << true << "\n"

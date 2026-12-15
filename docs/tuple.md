@@ -4,6 +4,7 @@ description: Holds a fixed number of values of possibly different types.
 language: cpp
 difficulty: beginner
 tags: [stl]
+requires: [pair]
 example: |
   #include <tuple>
   std::tuple<std::string, int, double> t("alice", 30, 1.7);

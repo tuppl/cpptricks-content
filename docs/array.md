@@ -4,6 +4,7 @@ description: Fixed-size array of the same type.
 language: cpp
 difficulty: beginner
 tags: [stl, data structure]
+requires: [container]
 example: |
   #include <array>
   std::array<int, 3> arr = {1, 2, 3};

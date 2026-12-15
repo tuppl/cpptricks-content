@@ -4,6 +4,7 @@ description: Work with whole containers and compose lazy views.
 language: cpp
 difficulty: intermediate
 tags: [stl]
+requires: [algorithm]
 example: |
   #include <ranges>
   std::vector<int> v = {1, 2, 3};

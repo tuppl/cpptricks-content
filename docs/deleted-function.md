@@ -4,6 +4,7 @@ description: Make a function unusable.
 language: cpp
 difficulty: beginner
 tags: [class, function]
+requires: [copy-constructor]
 example: |
   void foo();
   void foo(int) = delete;

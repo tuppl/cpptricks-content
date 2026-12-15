@@ -4,6 +4,7 @@ description: Transfer an object's resources to another object instead of copying
 language: cpp
 difficulty: intermediate
 tags: [memory]
+requires: [reference]
 example: |
   std::vector<int> a = {1, 2, 3};
   std::vector<int> b = std::move(a);

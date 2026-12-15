@@ -4,6 +4,7 @@ description: Read from standard input using I/O streams.
 language: cpp
 difficulty: beginner
 tags: [stream, io]
+requires: [stream]
 example: |
   #include <iostream>
   std::cin >> var;

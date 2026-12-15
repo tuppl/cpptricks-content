@@ -4,6 +4,7 @@ description: Non-owning reference to an object managed by a shared pointer.
 language: cpp
 difficulty: beginner
 tags: [stl, memory]
+requires: [shared-pointer]
 example: |
   #include <memory>
   auto s = std::make_shared<int>(5);

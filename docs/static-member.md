@@ -4,6 +4,7 @@ description: Class member shared by all objects of a class.
 language: cpp
 difficulty: beginner
 tags: [class]
+requires: [class, static]
 example: |
   class Shape {
   public:

@@ -4,6 +4,7 @@ description: Create a new class using another class as a base to extend from.
 language: cpp
 difficulty: beginner
 tags: [class]
+requires: [access-specifier]
 example: |
   class Base {};
   class Derived : Base {};

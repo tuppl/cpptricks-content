@@ -4,6 +4,7 @@ description: Give a template a different implementation for specific template ar
 language: cpp
 difficulty: intermediate
 tags: [template]
+requires: [class-template, function-template]
 example: |
   template <typename T>
   const char* name(T) { return "unknown"; }

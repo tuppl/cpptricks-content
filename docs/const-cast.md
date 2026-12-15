@@ -4,6 +4,7 @@ description: Add or remove const from a pointer or reference.
 language: cpp
 difficulty: intermediate
 tags: [type]
+requires: [static-cast, const-variable]
 example: |
   const char* msg = "hello";
   legacy_print(const_cast<char*>(msg));

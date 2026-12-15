@@ -4,6 +4,7 @@ description: Guidelines for which special member functions a class should define
 language: cpp
 difficulty: beginner
 tags: [class, idiom]
+requires: [destructor, copy-assignment, move-assignment]
 example: |
   class Person {
   public:

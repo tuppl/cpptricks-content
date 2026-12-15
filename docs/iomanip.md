@@ -4,6 +4,7 @@ description: Format stream output with width, fill, precision, base, and more.
 language: cpp
 difficulty: beginner
 tags: [stream, io]
+requires: [cout]
 example: |
   #include <iomanip>
   std::cout << std::fixed << std::setprecision(2) << 3.14159;  // 3.14

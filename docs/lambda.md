@@ -4,6 +4,7 @@ description: Unnamed function object that can capture variables from the surroun
 language: cpp
 difficulty: beginner
 tags: [function, syntactic sugar]
+requires: [functor]
 example: |
   auto foo = [var](int arg) -> int { return arg * var; };
 authors:

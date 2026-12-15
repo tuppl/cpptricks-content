@@ -4,6 +4,7 @@ description: Safely convert a base class pointer or reference to a derived class
 language: cpp
 difficulty: beginner
 tags: [type, polymorphism]
+requires: [static-cast, virtual-function]
 example: |
   Shape* s = new Circle();
   Circle* c = dynamic_cast<Circle*>(s);  // OK.

@@ -4,6 +4,7 @@ description: Scope-bound resource management.
 language: cpp
 difficulty: intermediate
 tags: [class, memory, idiom]
+requires: [destructor, new-delete]
 example: |
   void read() {
     File f("data.txt");

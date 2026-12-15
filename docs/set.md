@@ -4,6 +4,7 @@ description: Sorted collection of unique elements.
 language: cpp
 difficulty: beginner
 tags: [stl, data structure]
+requires: [container]
 example: |
   #include <set>
   std::set<int> s = {3, 1, 2, 1};  // {1, 2, 3}

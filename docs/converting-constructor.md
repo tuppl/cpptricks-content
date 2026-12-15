@@ -4,6 +4,7 @@ description: Constructor that implicitly converts a value into the class type.
 language: cpp
 difficulty: beginner
 tags: [class, constructor, type]
+requires: [constructor, implicit-type-conversion]
 example: |
   class Circle {
   public:

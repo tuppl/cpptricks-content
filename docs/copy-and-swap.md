@@ -4,6 +4,7 @@ description: Safe implementation of copy and move assignment.
 language: cpp
 difficulty: beginner
 tags: [class, operator, idiom]
+requires: [rule-of-three-five-zero]
 example: |
   Buffer& operator=(Buffer other) {
     std::swap(size, other.size);

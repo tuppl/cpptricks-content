@@ -4,6 +4,7 @@ description: Member function that runs when an object is created.
 language: cpp
 difficulty: beginner
 tags: [class, constructor]
+requires: [class]
 example: |
   class Circle {
   public:

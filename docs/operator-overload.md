@@ -4,6 +4,7 @@ description: Define what operators do for a class.
 language: cpp
 difficulty: beginner
 tags: [class, operator]
+requires: [class]
 example: |
   Point operator+(const Point& a, const Point& b) {
     return Point(a.x + b.x, a.y + b.y);

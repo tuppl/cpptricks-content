@@ -4,6 +4,7 @@ description: Compiler deduces class template arguments from the constructor.
 language: cpp
 difficulty: intermediate
 tags: [template]
+requires: [class-template]
 example: |
   std::pair p(1, 2.5);        // std::pair<int, double>
   std::vector v = {1, 2, 3};  // std::vector<int>
