@@ -26,10 +26,19 @@ Use these prefixes:
     ```
     fix: typo in structured-binding.md
     ```
+- `feat:` Adding or changing what the tooling does, such as validation rules, scripts, git hooks and CI workflows.
+    ```
+    feat: validate requires field
+    ```
 - `chore:` Updating the LICENSE or README, or restructuring files and folders.
     ```
     chore: add git practices to README
     ```
+
+Enable the pre-push hook once, so the validator runs before every push:
+```
+git config core.hooksPath .githooks
+```
 
 ## Reporting Issues
 
