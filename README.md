@@ -17,6 +17,12 @@ bun scripts/validate.ts
 
 ## Git Practices
 
+Run these commands:
+```bash
+git config core.hooksPath .githooks
+git config push.recurseSubmodules check
+```
+
 Use these prefixes:
 - `docs:` Adding and modifying documentation files such that the meaningful content has been changed. This includes modification to frontmatter.
     ```
@@ -34,11 +40,6 @@ Use these prefixes:
     ```
     chore: add git practices to README
     ```
-
-Enable the pre-push hook once, so the validator runs before every push:
-```
-git config core.hooksPath .githooks
-```
 
 ## Reporting Issues
 
